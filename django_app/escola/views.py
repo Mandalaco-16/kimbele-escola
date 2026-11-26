@@ -1963,3 +1963,14 @@ def encarregado_pauta_pdf(request):
     c.showPage()
     c.save()
     return resp
+
+
+@login_required
+@never_cache
+def funcionario_conversa_apagar(request, pk):
+    funcionario = get_object_or_404(Funcionario, pk=pk)
+    if request.method == "POST":
+        Contributo.objects.filter(funcionario=funcionario).delete()
+        MensagemDirecao.objects.filter(funcionario=funcionario).delete()
+        messages.success(request, "Conversa apagada.")
+    return redirect("escola:funcionario_enviar_mensagem_direcao", pk=pk)

@@ -4,6 +4,7 @@ from . import views
 app_name = "escola"
 
 urlpatterns = [
+    path("painel/funcionarios/<int:pk>/apagar-conversa/", views.funcionario_conversa_apagar, name="funcionario_conversa_apagar"),
     path("contributo/pauta/pdf/", views.encarregado_pauta_pdf, name="encarregado_pauta_pdf"),
     path("painel/funcionarios/<int:pk>/faltas/", views.funcionario_faltas_direcao, name="funcionario_faltas_direcao"),
     path("contributo/pauta/", views.encarregado_pauta, name="encarregado_pauta"),
