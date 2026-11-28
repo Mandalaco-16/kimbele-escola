@@ -1180,7 +1180,7 @@ def funcionario_presencas(request, pk):
                 Presenca.objects.update_or_create(
                     aluno=a, data=data,
                     defaults={"estado": estado, "observacao": obs,
-                              "marcado_por": funcionario, "visto": estado == "P"},
+                              "marcado_por": funcionario, "visto": False},
                 )
         messages.success(request, "Presenças gravadas.")
         return redirect(f"{request.path}?data={data.isoformat()}")

@@ -220,7 +220,7 @@ class PresencaFuncionarioAdmin(admin.ModelAdmin):
 
 
 def _salvar_presenca(self, request, obj, form, change):
-    obj.visto = obj.estado == "P"
+    obj.visto = False
     admin.ModelAdmin.save_model(self, request, obj, form, change)
 
 

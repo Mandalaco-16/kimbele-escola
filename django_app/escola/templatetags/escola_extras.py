@@ -23,7 +23,7 @@ def tel_limpo(valor):
 @register.filter
 def falta_nova(aluno):
     from escola.models import Presenca
-    return Presenca.objects.filter(aluno=aluno, visto=False).exclude(estado="P").exists()
+    return Presenca.objects.filter(aluno=aluno, visto=False).exists()
 
 
 @register.simple_tag(takes_context=True)
