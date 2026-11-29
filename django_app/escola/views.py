@@ -978,6 +978,16 @@ def _aluno_publico(request):
     return Aluno.objects.filter(pk=aluno_id, ativo=True).first()
 
 
+def _professores_do_aluno(aluno):
+    c, t = aluno.classe.strip(), aluno.turma.strip()
+    qs = Funcionario.objects.none()
+    if c and t:
+        qs = Funcionario.objects.filter(ativo=True, classe__iexact=c, turma__iexact=t)
+    if not qs.exists() and aluno.professor.strip():
+        qs = Funcionario.objects.filter(ativo=True, nome__icontains=aluno.professor.strip())
+    return qs
+
+
 @never_cache
 def encarregado_professores(request):
     aluno = _aluno_publico(request)
@@ -987,7 +997,7 @@ def encarregado_professores(request):
     resposta_nova = MensagemEncarregado.objects.filter(
         aluno=aluno, professor=OuterRef("pk"), do_professor=True, lida=False
     )
-    professores = Funcionario.objects.filter(ativo=True).annotate(
+    professores = _professores_do_aluno(aluno).annotate(
         tem_notificacao=Exists(resposta_nova)
     ).order_by("nome")
     return render(request, "escola/encarregado_professores.html", {
@@ -1003,6 +1013,8 @@ def encarregado_conversa(request, func_pk):
         messages.error(request, "Insira primeiro o número de matrícula do aluno.")
         return redirect("/contributo/")
     professor = get_object_or_404(Funcionario, pk=func_pk, ativo=True)
+    if not _professores_do_aluno(aluno).filter(pk=professor.pk).exists():
+        return redirect("escola:encarregado_professores")
 
     form = MensagemAlunoForm()
     if request.method == "POST":
@@ -1033,6 +1045,8 @@ def encarregado_conversa_pdf(request, func_pk):
     if not aluno:
         return redirect("/contributo/")
     professor = get_object_or_404(Funcionario, pk=func_pk, ativo=True)
+    if not _professores_do_aluno(aluno).filter(pk=professor.pk).exists():
+        return redirect("escola:encarregado_professores")
     itens = [
         {"tipo": "direcao" if m.do_professor else "aluno",
          "texto": m.mensagem, "anexo": m.anexo, "quando": m.criado_em}
