@@ -1,0 +1,41 @@
+{% extends "escola/base.html" %}
+{% block titulo %}Limpar mensagens - {{ NOME_ESCOLA }}{% endblock %}
+{% block conteudo %}
+<section class="secao secao--estreita">
+  <a href="{% url 'escola:painel_sms' %}" class="link-voltar">&larr; Voltar</a>
+  <h3 style="text-align:center">LIMPAR MENSAGENS</h3>
+  {% if resultado %}
+    <div style="background:#eef7ee;border:1px solid #9fcf9f;border-radius:8px;padding:8px 12px;margin:10px 0">
+      <b style="color:#1e8e3e">Limpeza concluída</b><br>
+      Mensagens apagadas: {{ resultado.msgs }}<br>
+      Ficheiros apagados do Cloudinary: {{ resultado.fich }}{% if resultado.erros %}<br><span style="color:#c0392b">Ficheiros que não foi possível apagar: {{ resultado.erros }} (apague-os na Media Library)</span>{% endif %}
+    </div>
+  {% endif %}
+  <form method="get" style="text-align:center;margin:10px 0">
+    Mensagens com mais de
+    <select name="dias" onchange="this.form.submit()">
+      <option value="30" {% if dias == 30 %}selected{% endif %}>30 dias</option>
+      <option value="60" {% if dias == 60 %}selected{% endif %}>60 dias</option>
+      <option value="90" {% if dias == 90 %}selected{% endif %}>90 dias</option>
+      <option value="180" {% if dias == 180 %}selected{% endif %}>180 dias</option>
+      <option value="0" {% if dias == 0 %}selected{% endif %}>Todas (sem limite)</option>
+    </select>
+  </form>
+  <form method="post" onsubmit="return confirm('Apagar as mensagens escolhidas? Esta ação não tem volta. Já baixou um backup?');">
+    {% csrf_token %}
+    <input type="hidden" name="acao" value="apagar">
+    <input type="hidden" name="dias" value="{{ dias }}">
+    {% for l in linhas %}
+      <label style="display:block;border-bottom:1px solid #bbb;padding:8px 0">
+        <input type="checkbox" name="tipo" value="{{ l.chave }}" {% if l.total %}checked{% endif %}>
+        <b>{{ l.rot }}</b><br>
+        <small>{{ l.total }} mensagem(ns), {{ l.anexos }} anexo(s)</small>
+      </label>
+    {% endfor %}
+    <label style="display:block;margin:12px 0;color:#c0392b">
+      <input type="checkbox" name="ficheiros" value="1"> Apagar também as fotografias e PDF do Cloudinary
+    </label>
+    <button type="submit" class="botao botao--primario">Apagar</button>
+  </form>
+</section>
+{% endblock %}

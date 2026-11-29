@@ -1974,3 +1974,58 @@ def funcionario_conversa_apagar(request, pk):
         MensagemDirecao.objects.filter(funcionario=funcionario).delete()
         messages.success(request, "Conversa apagada.")
     return redirect("escola:funcionario_enviar_mensagem_direcao", pk=pk)
+
+
+@login_required
+@never_cache
+def limpeza_view(request):
+    if not request.user.is_superuser:
+        return redirect("escola:painel_sms")
+    from datetime import timedelta
+    from .models import Contributo, MensagemDirecao, MensagemDirecaoAluno, MensagemEncarregado, MensagemInterna
+    tipos = [
+        ("contributo", "Mensagens à Direção (alunos e funcionários)", Contributo, ("anexo", "resposta_anexo")),
+        ("direcao", "Mensagens da Direção aos funcionários", MensagemDirecao, ("anexo",)),
+        ("direcao_aluno", "Mensagens da Direção aos alunos", MensagemDirecaoAluno, ("anexo",)),
+        ("encarregado", "Conversas encarregado e professor", MensagemEncarregado, ("anexo",)),
+        ("interna", "Conversas entre funcionários", MensagemInterna, ("anexo",)),
+    ]
+    try:
+        dias = max(0, int(request.POST.get("dias") or request.GET.get("dias") or 90))
+    except ValueError:
+        dias = 90
+    corte = timezone.now() - timedelta(days=dias)
+
+    def qs_de(modelo):
+        return modelo.objects.all() if dias == 0 else modelo.objects.filter(criado_em__lt=corte)
+
+    resultado = None
+    if request.method == "POST" and request.POST.get("acao") == "apagar":
+        escolhidos = set(request.POST.getlist("tipo"))
+        com_ficheiros = request.POST.get("ficheiros") == "1"
+        msgs = fich = erros = 0
+        for chave, rot, modelo, campos in tipos:
+            if chave not in escolhidos:
+                continue
+            qs = qs_de(modelo)
+            if com_ficheiros:
+                for obj in qs:
+                    for c in campos:
+                        f = getattr(obj, c, None)
+                        if f:
+                            try:
+                                f.delete(save=False)
+                                fich += 1
+                            except Exception:
+                                erros += 1
+            msgs += qs_de(modelo).count()
+            qs_de(modelo).delete()
+        resultado = {"msgs": msgs, "fich": fich, "erros": erros}
+    linhas = []
+    for chave, rot, modelo, campos in tipos:
+        qs = qs_de(modelo)
+        anex = 0
+        for c in campos:
+            anex += qs.exclude(**{c: ""}).exclude(**{c + "__isnull": True}).count()
+        linhas.append({"chave": chave, "rot": rot, "total": qs.count(), "anexos": anex})
+    return render(request, "escola/limpeza.html", {"linhas": linhas, "dias": dias, "resultado": resultado})
