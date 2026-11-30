@@ -5,9 +5,9 @@
 .pauta{font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;padding:10px;border:1px solid #333}
 .pauta-cab{text-align:center;line-height:1.35;font-size:13px}
 .pauta-cab b{font-size:15px}
-.pauta table{border-collapse:collapse;font-size:12px;min-width:1000px}
+.pauta table{border-collapse:collapse;font-size:10px;width:100%;min-width:0}.pauta table th,.pauta table td{padding:1px 2px}
 .pauta th,.pauta td{border:1px solid #000;padding:3px 2px;text-align:center}
-.pauta th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:46px;width:30px;font-size:11px}
+.pauta th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:40px;width:16px;font-size:9px}
 .pauta .juri{border:1px solid #000;padding:6px 10px;font-size:13px;max-width:330px;margin:10px 0 10px auto}
 </style>
 <section class="secao">
@@ -44,18 +44,18 @@
       <table>
         <thead>
           <tr>
-            <th rowspan="2" style="width:34px">N.º</th>
-            <th rowspan="2" style="min-width:200px">NOME COMPLETO</th>
+            <th rowspan="2" style="width:1%">N.º</th>
+            <th rowspan="2" style="min-width:0">NOME COMPLETO</th>
             {% for d in discs %}<th colspan="{{ d.n }}" style="background:#cfe2f5">{{ d.rot }}</th>{% endfor %}
-            <th rowspan="2" style="min-width:100px">COMPORTA-<br>MENTO</th>
-            <th rowspan="2" style="min-width:110px">RESULTADO<br>FINAL</th>
+            <th rowspan="2" style="min-width:0;width:1%">COMPORTA-<br>MENTO</th>
+            <th rowspan="2" style="min-width:0;width:1%">RESULTADO<br>FINAL</th>
           </tr>
           <tr>{% for d in discs %}{% for c in d.cols %}<th class="v"{% if c == "MFD" %} style="background:#cdeccd"{% endif %}>{{ c }}</th>{% endfor %}{% endfor %}</tr>
         </thead>
         <tbody>
           <tr>
             <td><b>{{ linha.numero }}</b></td>
-            <td style="text-align:left;white-space:nowrap">{{ aluno.nome }}</td>
+            <td style="text-align:left;white-space:normal;word-break:break-word">{{ aluno.nome }}</td>
             {% for c in cells %}<td{% if c.med %} style="background:#cdeccd"{% endif %}><b{% if c.cor %} style="color:{{ c.cor }}"{% endif %}>{{ c.valor }}</b></td>{% endfor %}
             <td>{{ linha.comportamento|default:"-" }}</td>
             <td><b{% if res_cor %} style="color:{{ res_cor }}"{% endif %}>{{ res_txt|default:"-" }}</b></td>
