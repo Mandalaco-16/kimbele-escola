@@ -4,7 +4,7 @@
 
 {% block conteudo %}
 <section class="secao secao--ficha">
-  <a href="{% url 'escola:funcionarios_lista' %}" class="link-voltar">&larr; Voltar aos funcionários</a>
+  <a href="{% url 'escola:funcionarios_lista' %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
 
   <div class="ficha-funcionario">
     {% if f.foto %}

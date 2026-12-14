@@ -2,7 +2,7 @@
 {% block titulo %}Faltas de {{ funcionario.nome }} - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:funcionario_enviar_mensagem_direcao' funcionario.pk %}" class="link-voltar">&larr; Voltar</a>
+  <a href="{% url 'escola:funcionario_enviar_mensagem_direcao' funcionario.pk %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h3 style="text-align:center">FALTAS E PRESENÇAS</h3>
   <p style="text-align:center;margin:0"><b>{{ funcionario.nome }}</b></p>
   <form method="get" style="text-align:center;margin:10px 0">

@@ -11,7 +11,7 @@
 .pauta .juri{border:1px solid #000;padding:6px 10px;font-size:13px;max-width:330px;margin:10px 0 10px auto}
 </style>
 <section class="secao">
-  <a href="/contributo/" class="link-voltar">&larr; Voltar</a>
+  <a href="/contributo/" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h3 style="text-align:center">PAUTA</h3>
   {% if linha %}
   {% url 'escola:encarregado_pauta_pdf' as url_pdf %}

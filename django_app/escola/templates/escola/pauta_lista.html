@@ -2,7 +2,7 @@
 {% block titulo %}Pautas - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:painel_sms' %}" class="link-voltar">&larr; Voltar</a>
+  <a href="{% url 'escola:painel_sms' %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h3 style="text-align:center">PAUTAS</h3>
   <form method="post" class="formulario">
     {% csrf_token %}

@@ -2,7 +2,7 @@
 {% block titulo %}Limpar mensagens - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:painel_sms' %}" class="link-voltar">&larr; Voltar</a>
+  <a href="{% url 'escola:painel_sms' %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h3 style="text-align:center">LIMPAR MENSAGENS</h3>
   {% if resultado %}
     <div style="background:#eef7ee;border:1px solid #9fcf9f;border-radius:8px;padding:8px 12px;margin:10px 0">

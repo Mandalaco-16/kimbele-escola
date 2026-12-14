@@ -2,7 +2,7 @@
 {% block titulo %}Encarregado de {{ aluno.nome }} - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:funcionario_encarregados' f.pk %}" class="link-voltar">&larr; Voltar</a>
+  <a href="{% url 'escola:funcionario_encarregados' f.pk %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h3 style="text-align:center">Encarregado de {{ aluno.nome }}</h3>
   <p style="text-align:right;margin:8px 0">
     <a href="{% url 'escola:funcionario_encarregado_pdf' f.pk aluno.pk %}" style="color:#0645ad;text-decoration:underline;font-size:14px">⬇️ Baixar conversa em PDF</a>

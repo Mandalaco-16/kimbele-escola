@@ -2,7 +2,7 @@
 {% block titulo %}Faltas e Presenças - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="/contributo/" class="link-voltar">&larr; Voltar</a>
+  <a href="/contributo/" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   {% if professores %}<p style="text-align:left;margin:4px 0 8px;font-weight:700;font-size:14px">Professor/a: {{ professores|join:", " }}</p>{% endif %}
   <h3 style="text-align:center">FALTAS E PRESENÇAS</h3>
   <p style="text-align:center;margin:0">Aluno: {{ aluno.nome }}</p>

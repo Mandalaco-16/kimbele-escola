@@ -2,7 +2,7 @@
 {% block titulo %}{{ f.nome }} e {{ destino.nome }} - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:funcionario_mensagens_lista' pk=f.pk %}" class="link-voltar">&larr; Voltar aos colegas</a>
+  <a href="{% url 'escola:funcionario_mensagens_lista' pk=f.pk %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h2>{{ f.nome }} &harr; {{ destino.nome }}</h2>
 
   <p><a href="{% url 'escola:funcionario_conversa_pdf' pk=f.pk destino_pk=destino.pk %}" class="botao botao--secundario">📥 Descarregar Conversa (PDF)</a></p>

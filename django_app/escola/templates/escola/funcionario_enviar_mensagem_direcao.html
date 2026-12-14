@@ -3,7 +3,7 @@
 
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:painel_sms' %}" class="link-voltar">&larr; Voltar</a>
+  <a href="{% url 'escola:painel_sms' %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
 
   <h2>Conversa com {{ funcionario.nome }}</h2>
   <form method="post" action="{% url 'escola:funcionario_conversa_apagar' funcionario.pk %}" style="text-align:right" onsubmit="return confirm('Apagar toda a conversa com {{ funcionario.nome }}? Esta ação não pode ser desfeita.');">{% csrf_token %}<button type="submit" style="color:#c0392b;background:none;border:none;text-decoration:underline;cursor:pointer;font-size:12px">🗑️ Apagar toda a conversa</button></form>

@@ -3,7 +3,7 @@
 
 {% block conteudo %}
 <section class="secao secao--ficha">
-  <a href="{% url 'escola:funcionario_detail' pk=f.pk %}" class="link-voltar">&larr; Voltar ao perfil de {{ f.nome }}</a>
+  <a href="{% url 'escola:funcionario_detail' pk=f.pk %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
 
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
     <h2 style="margin: 0;">Conversa com a Direção</h2>

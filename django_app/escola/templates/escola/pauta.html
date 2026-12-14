@@ -17,7 +17,7 @@
 .pauta .juri input{width:190px}
 </style>
 <section class="secao">
-  <a href="{{ url_voltar }}" class="link-voltar">&larr; Voltar</a>
+  <a href="{{ url_voltar }}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <form method="post">
     {% csrf_token %}
     <div class="pauta">

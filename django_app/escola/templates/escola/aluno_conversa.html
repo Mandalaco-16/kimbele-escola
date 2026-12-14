@@ -2,7 +2,7 @@
 {% block titulo %}{{ aluno.nome }} - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="{% url 'escola:contributos_gerais' %}" class="link-voltar">&larr; Voltar</a>
+  <a href="{% url 'escola:contributos_gerais' %}" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   {% include "escola/_cartao_aluno.html" %}
   <hr style="border:0;border-top:4px solid #c0392b;margin:10px 0 6px">
   <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:4px 0 10px">

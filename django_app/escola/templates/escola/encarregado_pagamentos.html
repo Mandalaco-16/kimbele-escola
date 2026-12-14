@@ -2,7 +2,7 @@
 {% block titulo %}Boletim de Pagamento - {{ NOME_ESCOLA }}{% endblock %}
 {% block conteudo %}
 <section class="secao secao--estreita">
-  <a href="/contributo/" class="link-voltar">&larr; Voltar</a>
+  <a href="/contributo/" class="link-voltar" aria-label="Voltar"><span class="seta-voltar">&#9664;&#xFE0E;</span></a>
   <h3 style="text-align:center">BOLETIM DE PAGAMENTO POR ANO</h3>
   <p style="text-align:center;margin:0">Aluno: {{ aluno.nome }}</p>
   <p style="text-align:right;margin:8px 0"><a href="{% url 'escola:encarregado_pagamentos_pdf' %}" style="color:#0645ad;text-decoration:underline;font-size:14px">⬇️ Baixar Boletim de Pagamento em PDF</a></p>
