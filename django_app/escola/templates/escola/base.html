@@ -251,5 +251,50 @@ document.addEventListener('click',function(e){
 <script>/* recarregar-voltar */
 window.addEventListener('pageshow',function(e){if(e.persisted){location.reload();}});
 </script>
+
+<script>
+/* seta-voltar-js */
+(function () {
+  var SETA = "\u25C0\uFE0E";
+  var INICIO = /^[\s\u00a0\u2190\u2B05\u25C0\u25C4\u2039\u00AB<\-]*voltar\b/i;
+  function texto(el) {
+    if (el.tagName === "INPUT") { return el.value || ""; }
+    return el.textContent || "";
+  }
+  function marcar(el) {
+    if (el.getAttribute("data-seta") === "1") { return; }
+    var t = texto(el).trim();
+    if (t.length > 80 || !INICIO.test(t)) { return; }
+    el.setAttribute("data-seta", "1");
+    el.setAttribute("aria-label", "Voltar");
+    el.classList.add("so-seta");
+    if (el.tagName === "INPUT") { el.value = SETA; return; }
+    var s = document.createElement("span");
+    s.className = "seta-voltar";
+    s.setAttribute("aria-hidden", "true");
+    s.textContent = SETA;
+    el.textContent = "";
+    el.appendChild(s);
+  }
+  function varrer() {
+    var lista = document.querySelectorAll('a, button, input[type="button"], input[type="submit"], [role="button"], [onclick]');
+    for (var i = 0; i < lista.length; i++) { marcar(lista[i]); }
+  }
+  var agendado = false;
+  function agendar() {
+    if (agendado) { return; }
+    agendado = true;
+    setTimeout(function () { agendado = false; varrer(); }, 50);
+  }
+  function iniciar() {
+    varrer();
+    if (window.MutationObserver) {
+      new MutationObserver(agendar).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", iniciar); }
+  else { iniciar(); }
+})();
+</script>
 </body>
 </html>

@@ -777,3 +777,8 @@ main {
 
 /* seta-voltar-geral */
 .seta-voltar { color:#1e8e3e !important; font-size:1.5rem; line-height:1; display:inline-block; padding:2px 6px 2px 0; text-decoration:none !important; }
+
+/* seta-voltar-js-css */
+.seta-voltar { color:#1e8e3e !important; font-size:1.5rem; line-height:1; display:inline-block; padding:2px 6px 2px 0; text-decoration:none !important; }
+a.so-seta, button.so-seta, [role="button"].so-seta { color:#1e8e3e !important; text-decoration:none !important; }
+input.so-seta { color:#1e8e3e !important; font-size:1.5rem !important; line-height:1; text-decoration:none !important; }
